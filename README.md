@@ -13,7 +13,7 @@ sauvegarder a part de celle-ci. Il peut decider d'aplliquer des filtres en fonct
 quelques sortes ephemeres.L'utilisateur pourra choisir d'annuler les dernieres modifications en cours a l'aide d'un
 Ctrl+Z.
 
-### Regles a respecter
+### REGLES A RESPECTER
 
 L'utilisateur ne peut :
 
@@ -24,6 +24,10 @@ L'utilisateur ne peut :
 - Un filtre en apercu a la fois;
 - Si aucun filtre n'est appliquer en apercu il sera impossible de faire un retour en arriere;
 - Depasser les limites fixes d;un filtre;
+
+### MAQUETTE D'APPLICATION
+
+![Maquette de l'editeur d'images](src/tp_2/doc/img.png)
 
 ## DIAGRAMME UML
 
@@ -38,12 +42,42 @@ abstract class Filtre {
   + {abstract} appliquer(image : Image) : Image
 }
 
+class Luminosite{
+  -_intensite: int
+  +appliquer(image : Image) : Image
+}
+
+class NoirEtBlanc{
+  +appliquer(image : Image) : Image
+}
+
+class Rotation{
+  -_angle_rotation : int
+  +appliquer(image : Image) : Image
+}
+
+class EffetMiroir{
+  -_est_en_vertical : bool
+  +appliquer(image : Image) :image
+}
+
+class Contraste{
+ -_intensite: int
+  +appliquer(image : Image) : Image
+}
+
+Filtre <|-- Luminosite
+Filtre <|-- NoirEtBlanc
+Filtre <|-- Rotation
+Filtre <|-- EffetMiroir
+Filtre <|-- Contraste
+
+
+
 enum FormatImage{
     JPEG
     PNG
-    JPG
     WEBP
-    GIF
 }
 
 enum TypesFiltre {
@@ -56,7 +90,7 @@ enum TypesFiltre {
 
 class Document {
     - _image_originale : Image
-    -_chemin : path
+    -_chemin : Path
     - _filtres_appliques : list[Filtre]
     - _filtre_apercu : Filtre
     - _format : FormatImage
@@ -70,6 +104,15 @@ class GestionnaireImage{
     +sauvegarder_sous (image, chemin, format)
     +sauvegarder()
 }
+class detailsImage{
+}
+
+class ImageException{
+}
+
+class LimiteException{
+}
+
 
 
 
