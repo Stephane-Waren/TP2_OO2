@@ -1,0 +1,8 @@
+from enum import Enum
+
+class TypeFilter(Enum):
+    LUMINOSITE = "LUMINOSITE"
+    NOIR_ET_BLANC = "NOIR_ET_BLANC"
+    ROTATION = "ROTATION"
+    EFFET_MIROIR = "EFFET_MIROIR"
+    CONTRASTE = "CONTRASTE"

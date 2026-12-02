@@ -80,7 +80,7 @@ enum FormatImage{
     WEBP
 }
 
-enum TypesFiltre {
+enum TypeFiltre {
     LUMINOSITE
     NOIR_ET_BLANC
     ROTATION
@@ -88,7 +88,7 @@ enum TypesFiltre {
     CONTRASTE
 }
 
-class Document {
+class DonneeEditeur {
     - _image_originale : Image
     -_chemin : Path
     - _filtres_appliques : list[Filtre]
@@ -99,10 +99,10 @@ class Document {
 }
 
 class GestionnaireImage{
-    -_document : Document
+    -_donnee_editeur : DonneeEditeur
     +charger (chemin)
-    +sauvegarder_sous (image, chemin, format)
-    +sauvegarder()
+    +enregistrer_sous (image, chemin, format)
+    +enregistrer()
 }
 class detailsImage{
 }
