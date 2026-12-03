@@ -7,10 +7,10 @@ from tp_2.core.FormatImage import FormatImage
 
 class DonneeEditeur :
 
-    def __init__(self, image : Image, chemin_fichier : Path, format : FormatImage) :
+    def __init__(self, image : Image.Image, chemin_fichier : Path, format_image : FormatImage) :
         self.image = image
         self.chemin_fichier = chemin_fichier
-        self.format = format
+        self.format_image = format_image
 
     def confirmer_apercu(self):
         pass
