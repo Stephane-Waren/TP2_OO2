@@ -48,9 +48,24 @@ class GestionnaireImage:
         format_img = self._donneeEditeur.format_image
         self._sauvegarder(chemin, image, format_img)
 
-    def enregistrer_sous(self, chemin: Path | str, nouveau_Format: FormatImage) -> None:
+    def enregistrer_sous(self, chemin: Path | str) -> None:
 
-        pass
+        if self._donneeEditeur is None:
+            raise ImageException(None, "Aucune image en cours")
+        chemin_final = Path(chemin)
+        extension = chemin_final.suffix.lower()
+        format_correct : FormatImage | None = None
+        for format_image in FormatImage:
+            if extension in format_image.value:
+                format_correct =  format_image
+
+        if format_correct is None:
+            raise ImageException(chemin_final, f"L'extension {extension} n'est pas pris en charge")
+        image = self._donneeEditeur.image
+        self._sauvegarder(chemin_final, image, format_correct)
+
+
+
 
     @staticmethod
     def _sauvegarder(chemin: Path, image: Image.Image, format_img: FormatImage) -> None:
