@@ -1,0 +1,17 @@
+from PIL import Image, ImageOps
+
+from tp_2.core.Filtres.Filtre import Filtre
+from tp_2.core.Filtres.TypeFiltre import TypeFiltre
+
+
+class NoirEtBlanc(Filtre):
+    """La classe NoirEtBlanc qui est un filtre"""
+
+    def __init__(self)->None:
+        super().__init__(TypeFiltre.NOIR_ET_BLANC.value)
+
+    def appliquer(self, image: Image.Image) -> Image.Image:
+        """Retourne une image en noir et blanc"""
+
+        image_transformer = ImageOps.grayscale(image).convert('RGB')
+        return image_transformer

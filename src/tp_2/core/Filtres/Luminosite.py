@@ -1,4 +1,4 @@
-from tp_2.core import Filtre
+from tp_2.core.Filtres import Filtre
 
 
 class Luminosite(Filtre):

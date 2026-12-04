@@ -1,4 +1,4 @@
-from tp_2.core.Filtre import Filtre
+from tp_2.core.Filtres.Filtre import Filtre
 
 
 class Contraste(Filtre):
