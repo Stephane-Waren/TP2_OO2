@@ -35,7 +35,7 @@ class Apercu:
         """
 
         if self._filtre_apercu is None:
-            raise ImageException(None,"Aucun filtre en apercu")
+            raise ImageException(None, "Aucun filtre en apercu")
         else:
             self._liste_filtre_appliquer.append(self._filtre_apercu)
             self._filtre_apercu = None
@@ -62,3 +62,19 @@ class Apercu:
         if self._filtre_apercu is not None:
             image_affichee = self._filtre_apercu.appliquer(image_affichee)
         return image_affichee
+
+    def annuler_derniere_modification(self) -> None:
+        """Annule la derniere modification en cours ou confirmer
+        Raises:
+            ImageException si aucun filtre n'a ete applique
+        """
+        if self._filtre_apercu is not None:
+            self._filtre_apercu = None
+        if not self._liste_filtre_appliquer:
+            raise ImageException(None, "Aucun filtres appliques")
+        self._liste_filtre_appliquer.pop()
+
+    def restaurer(self) -> None:
+        """Annule toute les derniere modification en cours ou confirmer """
+        self._filtre_apercu = None
+        self._liste_filtre_appliquer = []
