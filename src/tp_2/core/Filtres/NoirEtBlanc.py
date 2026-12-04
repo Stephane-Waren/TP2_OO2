@@ -11,7 +11,12 @@ class NoirEtBlanc(Filtre):
         super().__init__(TypeFiltre.NOIR_ET_BLANC.value)
 
     def appliquer(self, image: Image.Image) -> Image.Image:
-        """Retourne une image en noir et blanc"""
+        """Retourne une image en noir et blanc
+        Args:
+            image (Image.Image): l'image qui va recevoir le filtre
+        Returns:
+            l'image en noir et blanc
+        """
 
         image_transformer = ImageOps.grayscale(image).convert('RGB')
         return image_transformer

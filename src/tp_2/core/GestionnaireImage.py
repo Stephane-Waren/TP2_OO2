@@ -9,7 +9,10 @@ from tp_2.core.Exception.ImageException import ImageException
 
 
 class GestionnaireImage:
-    """Gere les images"""
+    """Gere les images
+    Attributes:
+        _apercu : l'apercu de l'image
+    """
 
     def __init__(self) -> None:
         self._apercu: Apercu | None = None

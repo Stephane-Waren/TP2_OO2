@@ -6,7 +6,13 @@ from tp_2.core.Filtres.Filtre import Filtre
 
 
 class Apercu:
-    """Gere l'apercu de l'image """
+    """Gere l'apercu de l'image
+    Attributes:
+        _donnee_editeur: les donnees de l'image
+        _filtre_apercu: le filtre en apercu
+        _liste_filtre_appliquer: liste des filtres appliques
+
+    """
 
     def __init__(self, donnee_editeur: DonneeEditeur) -> None:
         self._donnee_editeur = donnee_editeur

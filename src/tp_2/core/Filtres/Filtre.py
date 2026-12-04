@@ -4,7 +4,10 @@ from PIL import Image
 
 
 class Filtre(ABC):
-    """Classe Abstraite pour les filtres"""
+    """Classe Abstraite pour les filtres
+    Attributes:
+        _nom (str): Nom du filtre
+    """
 
     def __init__(self,nom : str)->None:
         self._nom = nom
