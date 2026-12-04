@@ -9,15 +9,25 @@ from tp_2.core.Exception.ImageException import ImageException
 
 
 class GestionnaireImage:
+    """Gere les images"""
 
     def __init__(self) -> None:
         self._apercu: Apercu | None = None
 
     @property
     def apercu(self) -> Apercu | None:
+        """L'apercu de l'image"""
         return self._apercu
 
     def charger(self, chemin_fichier: Path | str) -> Apercu | None:
+        """Charge une image et la donne en apercu
+        Args:
+            chemin_fichier : le chemin du fichier a ouvrir
+        Raises:
+            Une ImageException si le fichier a une erreur
+        Returns:
+            retourne l'apercu creer pour ce fichier image
+        """
         chemin = Path(chemin_fichier)
 
         try:
@@ -41,6 +51,10 @@ class GestionnaireImage:
         raise ImageException(chemin, f"Le format de fichier {format_img} n'est pas pris en charge")
 
     def enregistrer(self) -> None:
+        """Enregistrer l'image ou l'ecrase
+        Raises:
+            ImageException si le fichier a une erreur
+        """
 
         if self._apercu is None:
             raise ImageException(None, "Aucune image en cours")
@@ -52,6 +66,12 @@ class GestionnaireImage:
         self._sauvegarder(chemin, image, format_img)
 
     def enregistrer_sous(self, chemin: Path | str) -> None:
+        """Enregistre l'image modifier sans toucher l'originale
+        Args:
+            chemin : le chemin du fichier a enregistrer
+        Raises:
+            ImageException si le fichier a une erreur ou si l'extension est mauvaise
+        """
 
         if self._apercu is None:
             raise ImageException(None, "Aucune image en cours")
@@ -70,6 +90,15 @@ class GestionnaireImage:
 
     @staticmethod
     def _sauvegarder(chemin: Path, image: Image.Image, format_img: FormatImage) -> None:
+        """Permet la sauvegarde d'une image
+        Args:
+            chemin : le chemin du fichier a enregistrer
+            image : l'image a sauvegardee
+            format_img : l'extension
+
+        Raises:
+            ImageException si une erreur est detectee
+        """
         if format_img == FormatImage.JPEG:
             image = image.convert('RGB')
 
