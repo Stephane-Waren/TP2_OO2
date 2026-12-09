@@ -38,12 +38,13 @@ class View(QMainWindow):
 
         self._image_view = ImageView()
 
-        zone_editeur.addWidget(self._image_view)
+        zone_editeur.addWidget(self._image_view, 1)
 
         central_widget.setLayout(zone_editeur)
         self.setCentralWidget(central_widget)
 
     def _creer_menu(self) -> None:
+        """cree une barre de menu"""
         menu_bar = self.menuBar()
         file_menu = menu_bar.addMenu("Fichier")
         filtre_menu = menu_bar.addMenu("Filtre")
@@ -55,17 +56,23 @@ class View(QMainWindow):
 
         self._enregistrer_action = QAction("Enregistrer", self)
         self._enregistrer_action.setShortcut(QKeySequence.StandardKey.Save)
+        self._enregistrer_action.triggered.connect(self._enregistrer)
         file_menu.addAction(self._enregistrer_action)
 
         self._enregistrer_sous_action = QAction("Enregistrer sous...", self)
         self._enregistrer_sous_action.setShortcut(QKeySequence.StandardKey.SaveAs)
+        self._enregistrer_sous_action.triggered.connect(self._enregistrer_sous)
         file_menu.addAction(self._enregistrer_sous_action)
+
         file_menu.addSeparator()
 
         self._quitter_action = QAction("Quitter", self)
         self._quitter_action.setShortcut(QKeySequence.StandardKey.Quit)
         self._quitter_action.triggered.connect(self.close)
         file_menu.addAction(self._quitter_action)
+
+        self._enregistrer_action.setEnabled(False)
+        self._enregistrer_sous_action.setEnabled(False)
 
     #         Faire la partie d'affichage des filtres apres les fichier
 
@@ -79,11 +86,11 @@ class View(QMainWindow):
 
         self._annuler_action = QAction("Annuler", self)
         toolbar.addAction(self._annuler_action)
-        self._annuler_action.setShortcut("Ctrl+Z")  # Raccourci pour annuler
-
         toolbar.addSeparator()
 
-    def _importer(self) -> None:
+    @staticmethod
+    def creer_filtre_dialog() -> str:
+        """Creer les filtres pour les dialogues"""
         texte_dialog = []
         for format_image in FormatImage:
             motifs = []
@@ -93,12 +100,16 @@ class View(QMainWindow):
 
         texte_dialog.append("Tous les fichiers (*)")
         filtre = ";;".join(texte_dialog)
+        return filtre
+
+    def _importer(self) -> None:
+        """Importe une image en local"""
 
         # le deballage, le _ veut dire que je ne me sert pas de cette variable elle contient juste les filtres pour le dialog dans importer
         chemin, _ = QFileDialog.getOpenFileName(self,
                                                 "Importez un fichier",
                                                 "",
-                                                filtre)
+                                                self.creer_filtre_dialog())
         if not chemin:
             return
 
@@ -114,3 +125,31 @@ class View(QMainWindow):
         if self._apercu is None:
             return
         self._image_view.afficher_image(self._apercu.image_en_apercu)
+        self._enregistrer_action.setEnabled(True)
+        self._enregistrer_sous_action.setEnabled(True)
+
+    def _enregistrer(self) -> None:
+        """Enregistre l'image en local"""
+        try:
+            self._gestionnaire_image.enregistrer()
+            self.statusBar().showMessage("Image enregistrer avec success", 2000)
+        except ImageException as e:
+            QMessageBox.warning(self, "Erreur", str(e))
+
+    def _enregistrer_sous(self) -> None:
+        """Enregistre l'image sous un nouveau chemin"""
+
+        chemin_par_defaut = ""
+        if self._apercu is not None:
+            chemin_par_defaut = str(self._apercu.donnee_editeur.chemin_fichier)
+
+        nouveau_chemin, _ = QFileDialog.getSaveFileName(self, "Enregistrer sous", chemin_par_defaut,
+                                                        self.creer_filtre_dialog())
+
+        if not nouveau_chemin:
+            return
+        try:
+            self._gestionnaire_image.enregistrer_sous(nouveau_chemin)
+            self.statusBar().showMessage("Image enregistrer avec success", 2000)
+        except ImageException as e:
+            QMessageBox.warning(self, "Erreur", str(e))
