@@ -1,16 +1,20 @@
-# This is a sample Python script.
+import sys
 
-# Press Maj+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+from PySide6.QtWidgets import QApplication
 
-
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+from tp_2.core.GestionnaireImage import GestionnaireImage
+from tp_2.ui.view import View
 
 
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
+def main() -> None:
+    """Permet de lancer l'Editeur d'image"""
+    g = GestionnaireImage()
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+    app = QApplication(sys.argv)
+    view = View(g)
+    view.show()
+    sys.exit(app.exec())
+
+
+if __name__ == "__main__":
+    main()
