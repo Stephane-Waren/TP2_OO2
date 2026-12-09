@@ -1,11 +1,15 @@
 from PySide6.QtGui import QAction, QKeySequence
 from PySide6.QtWidgets import QMainWindow, QVBoxLayout, QHBoxLayout, QLabel, QWidget, \
-    QFileDialog, QMessageBox
+    QFileDialog, QMessageBox, QPushButton
 
 from tp_2.core.Apercu import Apercu
 from tp_2.core.Exception.ImageException import ImageException
+from tp_2.core.Exception.LimiteException import LimiteException
+from tp_2.core.Filtres.FabriqueFiltres import FabriqueFiltres
+from tp_2.core.Filtres.TypeFiltre import TypeFiltre
 from tp_2.core.FormatImage import FormatImage
 from tp_2.core.GestionnaireImage import GestionnaireImage
+from tp_2.ui.FiltreView import FiltreView
 from tp_2.ui.ImageView import ImageView
 
 
@@ -29,16 +33,28 @@ class View(QMainWindow):
 
         central_widget = QWidget()
         zone_editeur = QHBoxLayout()
+        self._filtre_view = FiltreView()
+        zone_editeur.addWidget(self._filtre_view)
 
-        self._layout_filtres = QVBoxLayout()
-        self._layout_filtres.addWidget(QLabel("Filtres"))
-        self._layout_filtres.addStretch()
-
-        zone_editeur.addLayout(self._layout_filtres)
+        # self._layout_filtres = QVBoxLayout()
+        # self._layout_filtres.addWidget(QLabel("Filtres"))
+        # #Une liste pour mes boutons generer
+        # self._boutons_filtre: list [QPushButton] = []
+        # for type_filtre in TypeFiltre:
+        #     bouton_filtre = QPushButton(type_filtre.value)
+        #     self._boutons_filtre.append(bouton_filtre)
+        #     # le _ a la lambda pour eviter de donner le false generer par Qt a ma variable
+        #     bouton_filtre.clicked.connect(lambda _, t=type_filtre: self._gerer_filtre(t))
+        #     bouton_filtre.setEnabled(False)
+        #     self._layout_filtres.addWidget(bouton_filtre)
+        # self._layout_filtres.addStretch()
+        #
+        # zone_editeur.addLayout(self._layout_filtres)
 
         self._image_view = ImageView()
 
         zone_editeur.addWidget(self._image_view, 1)
+        self._filtre_view.filtre_signal.connect(self._gerer_filtre)
 
         central_widget.setLayout(zone_editeur)
         self.setCentralWidget(central_widget)
@@ -127,6 +143,7 @@ class View(QMainWindow):
         self._image_view.afficher_image(self._apercu.image_en_apercu)
         self._enregistrer_action.setEnabled(True)
         self._enregistrer_sous_action.setEnabled(True)
+        self._filtre_view.degriser()
 
     def _enregistrer(self) -> None:
         """Enregistre l'image en local"""
@@ -153,3 +170,16 @@ class View(QMainWindow):
             self.statusBar().showMessage("Image enregistrer avec success", 2000)
         except ImageException as e:
             QMessageBox.warning(self, "Erreur", str(e))
+
+    def _gerer_filtre(self, type_filtre: TypeFiltre, valeur: int) -> None:
+        """Gerer l'affectation des filtres"""
+        if self._apercu is None:
+            return
+
+        self._type_choisi = type_filtre
+        try:
+            filtre = FabriqueFiltres.creer_filtre(type_filtre, valeur)
+            self._apercu.previsualiser(filtre)
+        except LimiteException as le:
+            QMessageBox.warning(self, "Reglage invalide", str(le))
+        self._gerer_affichage_image()
