@@ -6,3 +6,4 @@ class TypeFiltre(Enum):
     ROTATION = "ROTATION"
     EFFET_MIROIR = "EFFET_MIROIR"
     CONTRASTE = "CONTRASTE"
+    DESSINER = "DESSINER"

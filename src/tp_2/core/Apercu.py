@@ -2,6 +2,7 @@ from PIL import Image
 
 from tp_2.core.DonneeEditeur import DonneeEditeur
 from tp_2.core.Exception.ImageException import ImageException
+from tp_2.core.Filtres.Dessiner import Dessiner
 from tp_2.core.Filtres.Filtre import Filtre
 
 
@@ -23,6 +24,18 @@ class Apercu:
     def donnee_editeur(self) -> DonneeEditeur:
         """Les donnees de l'image a mettre en apercu"""
         return self._donnee_editeur
+
+    # pour pouvoir acceder a ce filtre a partir de view
+    @property
+    def filtre_apercu(self) -> Filtre | None:
+        """Le filtre de l'image a mettre en apercu"""
+        return self._filtre_apercu
+
+    # pour pouvoir acceder a cet attribut a partir de view
+    @property
+    def liste_filtre_appliquer(self) -> list[Filtre]:
+        """Liste des filtres appliques"""
+        return self._liste_filtre_appliquer
 
     def previsualiser(self, filtre: Filtre) -> None:
         """Fais previsualiser l'image en modification sans appliquer le filtre en parametre"""
@@ -70,6 +83,7 @@ class Apercu:
         """
         if self._filtre_apercu is not None:
             self._filtre_apercu = None
+            return
         if not self._liste_filtre_appliquer:
             raise ImageException(None, "Aucun filtres appliques")
         self._liste_filtre_appliquer.pop()
@@ -78,3 +92,9 @@ class Apercu:
         """Annule toute les derniere modification en cours ou confirmer """
         self._filtre_apercu = None
         self._liste_filtre_appliquer = []
+
+    def previsualiser_dessin(self, nouvelle_image: Image.Image) -> None:
+        """Remplace l'image en apercu par l'image modifier en ajoutant le filtre dessiner a la liste de filtres appliquer"""
+        if self._filtre_apercu is not None:
+            raise ImageException(None, "Vous avez un filtre en apercu , veuillez l'appliquer ou l'annuler")
+        self.previsualiser(Dessiner(nouvelle_image))

@@ -1,6 +1,6 @@
-from PySide6.QtGui import QAction, QKeySequence
-from PySide6.QtWidgets import QMainWindow, QVBoxLayout, QHBoxLayout, QLabel, QWidget, \
-    QFileDialog, QMessageBox, QPushButton
+from PySide6.QtGui import QAction, QKeySequence, QCloseEvent
+from PySide6.QtWidgets import QMainWindow, QHBoxLayout, QWidget, \
+    QFileDialog, QMessageBox
 
 from tp_2.core.Apercu import Apercu
 from tp_2.core.Exception.ImageException import ImageException
@@ -9,6 +9,7 @@ from tp_2.core.Filtres.FabriqueFiltres import FabriqueFiltres
 from tp_2.core.Filtres.TypeFiltre import TypeFiltre
 from tp_2.core.FormatImage import FormatImage
 from tp_2.core.GestionnaireImage import GestionnaireImage
+from tp_2.ui.DessinView import DessinView
 from tp_2.ui.FiltreView import FiltreView
 from tp_2.ui.ImageView import ImageView
 
@@ -34,22 +35,8 @@ class View(QMainWindow):
         central_widget = QWidget()
         zone_editeur = QHBoxLayout()
         self._filtre_view = FiltreView()
+        self._filtre_view.dessiner_signal.connect(self._ouvrir_fenetre_dessin)
         zone_editeur.addWidget(self._filtre_view)
-
-        # self._layout_filtres = QVBoxLayout()
-        # self._layout_filtres.addWidget(QLabel("Filtres"))
-        # #Une liste pour mes boutons generer
-        # self._boutons_filtre: list [QPushButton] = []
-        # for type_filtre in TypeFiltre:
-        #     bouton_filtre = QPushButton(type_filtre.value)
-        #     self._boutons_filtre.append(bouton_filtre)
-        #     # le _ a la lambda pour eviter de donner le false generer par Qt a ma variable
-        #     bouton_filtre.clicked.connect(lambda _, t=type_filtre: self._gerer_filtre(t))
-        #     bouton_filtre.setEnabled(False)
-        #     self._layout_filtres.addWidget(bouton_filtre)
-        # self._layout_filtres.addStretch()
-        #
-        # zone_editeur.addLayout(self._layout_filtres)
 
         self._image_view = ImageView()
 
@@ -58,12 +45,12 @@ class View(QMainWindow):
 
         central_widget.setLayout(zone_editeur)
         self.setCentralWidget(central_widget)
+        self._met_a_jour_statusBar()
 
     def _creer_menu(self) -> None:
         """cree une barre de menu"""
         menu_bar = self.menuBar()
         file_menu = menu_bar.addMenu("Fichier")
-        filtre_menu = menu_bar.addMenu("Filtre")
 
         self._importer_action = QAction("Importer", self)
         self._importer_action.setShortcut(QKeySequence.StandardKey.Open)
@@ -98,11 +85,17 @@ class View(QMainWindow):
         toolbar = self.addToolBar("Toolbar")
 
         self._appliquer_action = QAction("Appliquer", self)
+        self._appliquer_action.triggered.connect(self._appliquer)
         toolbar.addAction(self._appliquer_action)
 
         self._annuler_action = QAction("Annuler", self)
+        self._annuler_action.triggered.connect(self._annuler)
         toolbar.addAction(self._annuler_action)
         toolbar.addSeparator()
+
+        self._restaurer_action = QAction("Restaurer", self)
+        self._restaurer_action.triggered.connect(self._restaurer)
+        toolbar.addAction(self._restaurer_action)
 
     @staticmethod
     def creer_filtre_dialog() -> str:
@@ -144,6 +137,7 @@ class View(QMainWindow):
         self._enregistrer_action.setEnabled(True)
         self._enregistrer_sous_action.setEnabled(True)
         self._filtre_view.degriser()
+        self._met_a_jour_statusBar()
 
     def _enregistrer(self) -> None:
         """Enregistre l'image en local"""
@@ -182,4 +176,92 @@ class View(QMainWindow):
             self._apercu.previsualiser(filtre)
         except LimiteException as le:
             QMessageBox.warning(self, "Reglage invalide", str(le))
+        self._gerer_affichage_image()
+
+    def _appliquer(self) -> None:
+        """applique le filtre selectionner"""
+        if self._apercu is None:
+            return
+        try:
+            self._apercu.confirmer_apercu()
+        except ImageException as e:
+            QMessageBox.warning(self, "Erreur", str(e))
+        self._gerer_affichage_image()
+
+    def _annuler(self) -> None:
+        """Annule le filtre en apercu"""
+        if self._apercu is None:
+            return
+        try:
+            self._apercu.annuler_derniere_modification()
+        except ImageException as e:
+            QMessageBox.warning(self, "Erreur", str(e))
+
+        self._gerer_affichage_image()
+
+    def _restaurer(self) -> None:
+        """Restaure l'image en enlevant toute les filtres appliques a l'image"""
+        if self._apercu is None:
+            return
+        try:
+            self._apercu.restaurer()
+        except ImageException as e:
+            QMessageBox.warning(self, "Erreur", str(e))
+        self._gerer_affichage_image()
+
+    def _met_a_jour_statusBar(self) -> None:
+        """Met a jour les informations de la barre de status"""
+        var = self._gestionnaire_image.apercu
+        if self._apercu is None or var is None:
+            self.statusBar().showMessage("No file")
+            return
+
+        text_image = var.donnee_editeur.chemin_fichier.name
+        self.statusBar().showMessage(text_image)
+
+    def closeEvent(self, event: QCloseEvent) -> None:
+        """Demande confirmation avant la fermeture si l'image importer a ete modifier"""
+        apercu = self._apercu
+        if apercu is not None and ( apercu.liste_filtre_appliquer or apercu.filtre_apercu is not None):
+            reply = QMessageBox.question(
+                self,
+                "Quitter",
+                f"L'image possede un filtre en apercu ou a subi des modification.\n Voulez vous quitter?",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No
+            )
+            if reply == QMessageBox.StandardButton.Yes:
+                event.accept()
+            else:
+                event.ignore()
+        else:
+            event.accept()
+
+    def _ouvrir_fenetre_dessin(self) -> None:
+        """Ouvre la fenetre de dessin"""
+        if self._apercu is None:
+            return
+
+        if self._apercu.filtre_apercu is not None:
+            question = QMessageBox.question(self,
+                                            "Confirmation",
+                                            "Un filtre est en apercu, voulez vous l'appliquer ou ouvrir la fenetre de dessin sans?",
+                                            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No, )
+            if question == QMessageBox.StandardButton.Yes:
+                self._apercu.confirmer_apercu()
+            else:
+                self._apercu.abandonner_apercu()
+
+
+        #Ouvre une fenetre centree sur la fentre principale
+        self._fenetre_dessin = DessinView(self._apercu.image_en_apercu,self)
+        self._fenetre_dessin.exec()
+
+        if self._fenetre_dessin.image_modifier is None:
+            return
+
+        try:
+            self._apercu.previsualiser_dessin(self._fenetre_dessin.image_modifier)
+        except ImageException as e:
+            QMessageBox.warning(self, "Erreur", str(e))
         self._gerer_affichage_image()

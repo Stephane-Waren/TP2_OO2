@@ -11,7 +11,7 @@ class ImageView(QWidget):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self._pixmap: QPixmap | None = None
-        self.setMinimumSize(400, 300)
+        self.setMinimumSize(500, 400)
 
     def afficher_image(self, image: Image.Image) -> None:
         """Affiche l'image"""
