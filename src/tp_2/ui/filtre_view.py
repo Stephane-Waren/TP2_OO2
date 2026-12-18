@@ -2,12 +2,12 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel, QGridLayout, QSlider, QHBoxLayout, QPushButton, QComboBox, \
     QMessageBox, QSizePolicy
 
-from tp_2.core.Exception.limite_exception import LimiteException
-from tp_2.core.Filtres.contraste import Contraste
-from tp_2.core.Filtres.fabrique_filtres import FabriqueFiltres
-from tp_2.core.Filtres.luminosite import Luminosite
-from tp_2.core.Filtres.rotation import Rotation
-from tp_2.core.Filtres.type_filtre import TypeFiltre
+from tp_2.core.exception.limite_exception import LimiteException
+from tp_2.core.filtres.contraste import Contraste
+from tp_2.core.filtres.fabrique_filtres import FabriqueFiltres
+from tp_2.core.filtres.luminosite import Luminosite
+from tp_2.core.filtres.rotation import Rotation
+from tp_2.core.filtres.type_filtre import TypeFiltre
 
 
 class FiltreView(QWidget):

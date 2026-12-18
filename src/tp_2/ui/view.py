@@ -3,10 +3,10 @@ from PySide6.QtWidgets import QMainWindow, QHBoxLayout, QWidget, \
     QFileDialog, QMessageBox
 
 from tp_2.core.apercu import Apercu
-from tp_2.core.Exception.image_exception import ImageException
-from tp_2.core.Exception.limite_exception import LimiteException
-from tp_2.core.Filtres.fabrique_filtres import FabriqueFiltres
-from tp_2.core.Filtres.type_filtre import TypeFiltre
+from tp_2.core.exception.image_exception import ImageException
+from tp_2.core.exception.limite_exception import LimiteException
+from tp_2.core.filtres.fabrique_filtres import FabriqueFiltres
+from tp_2.core.filtres.type_filtre import TypeFiltre
 from tp_2.core.formats_image import FormatImage
 from tp_2.core.gestionnaire_image import GestionnaireImage
 from tp_2.ui.dessin_view import DessinView

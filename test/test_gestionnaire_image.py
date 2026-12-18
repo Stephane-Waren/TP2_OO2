@@ -4,7 +4,7 @@ import pytest
 from PIL import Image
 
 from tp_2.core.apercu import Apercu
-from tp_2.core.Exception.image_exception import ImageException
+from tp_2.core.exception.image_exception import ImageException
 from tp_2.core.formats_image import FormatImage
 from tp_2.core.gestionnaire_image import GestionnaireImage
 

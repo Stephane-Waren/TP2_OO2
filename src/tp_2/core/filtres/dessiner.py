@@ -1,7 +1,7 @@
 from PIL import Image, ImageDraw
 
-from tp_2.core.Filtres.filtre import Filtre
-from tp_2.core.Filtres.type_filtre import TypeFiltre
+from tp_2.core.filtres.filtre import Filtre
+from tp_2.core.filtres.type_filtre import TypeFiltre
 
 
 class Dessiner(Filtre):
