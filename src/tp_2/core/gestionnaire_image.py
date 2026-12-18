@@ -2,10 +2,10 @@ from pathlib import Path
 
 from PIL import Image, UnidentifiedImageError
 
-from tp_2.core.Apercu import Apercu
-from tp_2.core.FormatImage import FormatImage
-from tp_2.core.DonneeEditeur import DonneeEditeur
-from tp_2.core.Exception.ImageException import ImageException
+from tp_2.core.apercu import Apercu
+from tp_2.core.formats_image import FormatImage
+from tp_2.core.donnee_editeur import DonneeEditeur
+from tp_2.core.Exception.image_exception import ImageException
 
 
 class GestionnaireImage:

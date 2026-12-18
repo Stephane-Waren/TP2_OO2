@@ -2,16 +2,16 @@ from PySide6.QtGui import QAction, QKeySequence, QCloseEvent
 from PySide6.QtWidgets import QMainWindow, QHBoxLayout, QWidget, \
     QFileDialog, QMessageBox
 
-from tp_2.core.Apercu import Apercu
-from tp_2.core.Exception.ImageException import ImageException
-from tp_2.core.Exception.LimiteException import LimiteException
-from tp_2.core.Filtres.FabriqueFiltres import FabriqueFiltres
-from tp_2.core.Filtres.TypeFiltre import TypeFiltre
-from tp_2.core.FormatImage import FormatImage
-from tp_2.core.GestionnaireImage import GestionnaireImage
-from tp_2.ui.DessinView import DessinView
-from tp_2.ui.FiltreView import FiltreView
-from tp_2.ui.ImageView import ImageView
+from tp_2.core.apercu import Apercu
+from tp_2.core.Exception.image_exception import ImageException
+from tp_2.core.Exception.limite_exception import LimiteException
+from tp_2.core.Filtres.fabrique_filtres import FabriqueFiltres
+from tp_2.core.Filtres.type_filtre import TypeFiltre
+from tp_2.core.formats_image import FormatImage
+from tp_2.core.gestionnaire_image import GestionnaireImage
+from tp_2.ui.dessin_view import DessinView
+from tp_2.ui.filtre_view import FiltreView
+from tp_2.ui.image_view import ImageView
 
 
 class View(QMainWindow):
@@ -86,15 +86,19 @@ class View(QMainWindow):
 
         self._appliquer_action = QAction("Appliquer", self)
         self._appliquer_action.triggered.connect(self._appliquer)
+        self._appliquer_action.setEnabled(False)
         toolbar.addAction(self._appliquer_action)
 
         self._annuler_action = QAction("Annuler", self)
         self._annuler_action.triggered.connect(self._annuler)
+        self._annuler_action.setEnabled(False)
+        self._annuler_action.setShortcut(QKeySequence.StandardKey.Undo)
         toolbar.addAction(self._annuler_action)
         toolbar.addSeparator()
 
         self._restaurer_action = QAction("Restaurer", self)
         self._restaurer_action.triggered.connect(self._restaurer)
+        self._restaurer_action.setEnabled(False)
         toolbar.addAction(self._restaurer_action)
 
     @staticmethod
@@ -136,6 +140,9 @@ class View(QMainWindow):
         self._image_view.afficher_image(self._apercu.image_en_apercu)
         self._enregistrer_action.setEnabled(True)
         self._enregistrer_sous_action.setEnabled(True)
+        self._appliquer_action.setEnabled(True)
+        self._restaurer_action.setEnabled(True)
+        self._annuler_action.setEnabled(True)
         self._filtre_view.degriser()
         self._met_a_jour_statusBar()
 

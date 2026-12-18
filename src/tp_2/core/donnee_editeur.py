@@ -3,7 +3,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from tp_2.core.FormatImage import FormatImage
+from tp_2.core.formats_image import FormatImage
 
 
 @dataclass(frozen=True)

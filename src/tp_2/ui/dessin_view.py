@@ -4,7 +4,7 @@ from PySide6.QtGui import QCloseEvent
 from PySide6.QtWidgets import QDialog, QWidget, QColorDialog, QVBoxLayout, QHBoxLayout, QLabel, QSlider, \
     QSpinBox, QPushButton, QMessageBox
 
-from tp_2.ui.CanvasWidget import CanvasWidget
+from tp_2.ui.canvas_widget import CanvasWidget
 
 
 class DessinView(QDialog):

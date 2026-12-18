@@ -2,7 +2,7 @@ import sys
 
 from PySide6.QtWidgets import QApplication
 
-from tp_2.core.GestionnaireImage import GestionnaireImage
+from tp_2.core.gestionnaire_image import GestionnaireImage
 from tp_2.ui.view import View
 
 

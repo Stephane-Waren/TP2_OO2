@@ -1,8 +1,8 @@
 from PIL import Image, ImageEnhance
 
-from tp_2.core.Exception.LimiteException import LimiteException
-from tp_2.core.Filtres.Filtre import Filtre
-from tp_2.core.Filtres.TypeFiltre import TypeFiltre
+from tp_2.core.Exception.limite_exception import LimiteException
+from tp_2.core.Filtres.filtre import Filtre
+from tp_2.core.Filtres.type_filtre import TypeFiltre
 
 
 class Luminosite(Filtre):

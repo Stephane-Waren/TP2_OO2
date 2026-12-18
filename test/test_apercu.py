@@ -3,14 +3,14 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from tp_2.core.Apercu import Apercu
-from tp_2.core.DonneeEditeur import DonneeEditeur
-from tp_2.core.Exception.ImageException import ImageException
-from tp_2.core.Filtres.Contraste import Contraste
-from tp_2.core.Filtres.Dessiner import Dessiner
-from tp_2.core.Filtres.Luminosite import Luminosite
-from tp_2.core.Filtres.TypeFiltre import TypeFiltre
-from tp_2.core.FormatImage import FormatImage
+from tp_2.core.apercu import Apercu
+from tp_2.core.donnee_editeur import DonneeEditeur
+from tp_2.core.Exception.image_exception import ImageException
+from tp_2.core.Filtres.contraste import Contraste
+from tp_2.core.Filtres.dessiner import Dessiner
+from tp_2.core.Filtres.luminosite import Luminosite
+from tp_2.core.Filtres.type_filtre import TypeFiltre
+from tp_2.core.formats_image import FormatImage
 
 
 @pytest.fixture

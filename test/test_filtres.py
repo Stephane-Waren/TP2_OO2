@@ -3,11 +3,11 @@ from pathlib import Path
 import pytest
 from PIL import Image, ImageEnhance
 
-from tp_2.core.Exception.LimiteException import LimiteException
-from tp_2.core.Filtres.Contraste import Contraste
-from tp_2.core.Filtres.EffetMiroir import EffetMiroir
-from tp_2.core.Filtres.Luminosite import Luminosite
-from tp_2.core.Filtres.Rotation import Rotation
+from tp_2.core.Exception.limite_exception import LimiteException
+from tp_2.core.Filtres.contraste import Contraste
+from tp_2.core.Filtres.effet_miroir import EffetMiroir
+from tp_2.core.Filtres.luminosite import Luminosite
+from tp_2.core.Filtres.rotation import Rotation
 
 
 @pytest.fixture

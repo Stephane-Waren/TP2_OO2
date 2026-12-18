@@ -1,12 +1,12 @@
 from collections.abc import Callable
 
-from tp_2.core.Filtres.Contraste import Contraste
-from tp_2.core.Filtres.EffetMiroir import EffetMiroir
-from tp_2.core.Filtres.Filtre import Filtre
-from tp_2.core.Filtres.Luminosite import Luminosite
-from tp_2.core.Filtres.NoirEtBlanc import NoirEtBlanc
-from tp_2.core.Filtres.Rotation import Rotation
-from tp_2.core.Filtres.TypeFiltre import TypeFiltre
+from tp_2.core.Filtres.contraste import Contraste
+from tp_2.core.Filtres.effet_miroir import EffetMiroir
+from tp_2.core.Filtres.filtre import Filtre
+from tp_2.core.Filtres.luminosite import Luminosite
+from tp_2.core.Filtres.noir_et_blanc import NoirEtBlanc
+from tp_2.core.Filtres.rotation import Rotation
+from tp_2.core.Filtres.type_filtre import TypeFiltre
 
 
 class FabriqueFiltres:

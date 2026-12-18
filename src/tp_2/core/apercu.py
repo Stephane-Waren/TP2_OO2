@@ -1,9 +1,9 @@
 from PIL import Image
 
-from tp_2.core.DonneeEditeur import DonneeEditeur
-from tp_2.core.Exception.ImageException import ImageException
-from tp_2.core.Filtres.Dessiner import Dessiner
-from tp_2.core.Filtres.Filtre import Filtre
+from tp_2.core.donnee_editeur import DonneeEditeur
+from tp_2.core.Exception.image_exception import ImageException
+from tp_2.core.Filtres.dessiner import Dessiner
+from tp_2.core.Filtres.filtre import Filtre
 
 
 class Apercu:

@@ -3,10 +3,10 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from tp_2.core.Apercu import Apercu
-from tp_2.core.Exception.ImageException import ImageException
-from tp_2.core.FormatImage import FormatImage
-from tp_2.core.GestionnaireImage import GestionnaireImage
+from tp_2.core.apercu import Apercu
+from tp_2.core.Exception.image_exception import ImageException
+from tp_2.core.formats_image import FormatImage
+from tp_2.core.gestionnaire_image import GestionnaireImage
 
 
 @pytest.fixture
