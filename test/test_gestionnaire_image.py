@@ -46,7 +46,7 @@ def apercu_valide(gestionnaire_image: GestionnaireImage, chemin_valide: Path) ->
     FormatImage.WEBP.value,
     FormatImage.JPEG.value
 ])
-def test_charger_image_avec_format_valide(gestionnaire_image: GestionnaireImage, chemin_valide: Path, format_image
+def test_charger_image_avec_format_valide(gestionnaire_image: GestionnaireImage, chemin_valide: Path, format_image : FormatImage
                                           ) -> None:
     """Teste les formats accepter en creant de vrai image temporaire avec les formats accepeter
     :arg gestionnaire_image: un gestionnaire d'image

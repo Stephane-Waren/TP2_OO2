@@ -40,7 +40,7 @@ def apercu(image: Image.Image, chemin: Path) -> Apercu:
     return Apercu(donnee_editeur)
 
 
-def test_image_originale_est_intacte(apercu: Apercu,image:Image.Image) -> None:
+def test_image_originale_est_intacte(apercu: Apercu, image: Image.Image) -> None:
     """Teste que l'image originale est intacte
     :arg apercu: l'apercu image
     :arg image: l'image de test
@@ -81,6 +81,7 @@ def test_previsualiser_modifie_le_filtre_en_apercu_a_chaque_appel(apercu: Apercu
     filtre2 = Contraste(30)
     apercu.previsualiser(filtre2)
 
+    assert apercu.filtre_apercu is not None
     assert apercu.filtre_apercu.nom == TypeFiltre.CONTRASTE.value
 
 
@@ -121,7 +122,8 @@ def test_confirmer_apercu_plusieur_fois_ne_fais_rien(apercu: Apercu) -> None:
     with pytest.raises(ImageException):
         apercu.confirmer_apercu()
 
-    assert len (apercu.liste_filtre_appliquer) == 1, "Plusieurs filtres ont ete confirmer"
+    assert len(apercu.liste_filtre_appliquer) == 1, "Plusieurs filtres ont ete confirmer"
+
 
 def test_abandonner_apercu_vide_apercu(apercu: Apercu) -> None:
     """abandonner apercu vide le filtre en apercu
@@ -131,7 +133,8 @@ def test_abandonner_apercu_vide_apercu(apercu: Apercu) -> None:
     apercu.previsualiser(filtre)
     apercu.abandonner_apercu()
 
-    assert apercu.filtre_apercu is None,"Un filtre est en apercu"
+    assert apercu.filtre_apercu is None, "Un filtre est en apercu"
+
 
 def test_restaurer(apercu: Apercu) -> None:
     """teste que l'appel de restaurer vide la liste de filtres appliques et le filtre en apercu
@@ -150,14 +153,14 @@ def test_restaurer(apercu: Apercu) -> None:
 
     apercu.restaurer()
 
-    assert len (apercu.liste_filtre_appliquer) == 0,"Les filtres n'ont pas ete enlever"
-    assert apercu.filtre_apercu is None,"Une filtre est en apercu"
+    assert len(apercu.liste_filtre_appliquer) == 0, "Les filtres n'ont pas ete enlever"
+    assert apercu.filtre_apercu is None, "Une filtre est en apercu"
 
 
-def test_previsualiser_dessin_met_un_dessin_en_apercu(apercu: Apercu,image:Image.Image) -> None:
+def test_previsualiser_dessin_met_un_dessin_en_apercu(apercu: Apercu, image: Image.Image) -> None:
     """Teste que l'appel de previsualiser_dessin() met une image en apercu
     :arg apercu: l'apercu image
     :arg image: l'image de test"""
     apercu.previsualiser_dessin(image)
 
-    assert isinstance(apercu.filtre_apercu, Dessiner),"L'image retourner nest pas une image"
+    assert isinstance(apercu.filtre_apercu, Dessiner), "L'image retourner nest pas une image"

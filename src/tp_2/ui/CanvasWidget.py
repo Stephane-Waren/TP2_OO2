@@ -19,16 +19,16 @@ class CanvasWidget(QWidget):
         self._couleur_stylo = QColor("black")
         self._epaisseur_stylo = 3
         self._mode_stylo = "dessiner"
-        self._derniere_positon_stylo = None
+        self._derniere_positon_stylo: QPoint | None = None
         self.setMouseTracking(True)
 
     @property
-    def derniere_positon_stylo(self):
+    def derniere_positon_stylo(self) -> QPoint | None:
         """retourne la derniere positon du stylo"""
         return self._derniere_positon_stylo
 
     @property
-    def mode_stylo(self):
+    def mode_stylo(self) -> str:
         """retourne l'mode du stylo"""
         return self._mode_stylo
 
@@ -37,7 +37,7 @@ class CanvasWidget(QWidget):
         self._mode_stylo = mode
 
     @property
-    def epaisseur_stylo(self):
+    def epaisseur_stylo(self) -> int:
         """retourne l'epaisseur du stylo"""
         return self._epaisseur_stylo
 
@@ -46,7 +46,7 @@ class CanvasWidget(QWidget):
         self._epaisseur_stylo = epaisseur
 
     @property
-    def couleur_stylo(self):
+    def couleur_stylo(self)->QColor:
         """retourne la couleur"""
         return self._couleur_stylo
 
