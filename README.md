@@ -27,7 +27,7 @@ L'utilisateur ne peut :
 
 ### MAQUETTE D'APPLICATION
 
-![Maquette de l'editeur d'images](src/tp_2/doc/img.png)
+![Maquette de l'editeur d'images](src/tp_2/image/img.png)
 
 ## DIAGRAMME UML
 

@@ -23,9 +23,5 @@ class EffetMiroir(Filtre):
         """
 
         if self._est_en_vertical:
-            image = ImageOps.mirror(image)
-            self._est_en_vertical = False
-        else:
-            image = ImageOps.flip(image)
-            self._est_en_vertical = False
-        return image
+            return ImageOps.flip(image)
+        return ImageOps.mirror(image)

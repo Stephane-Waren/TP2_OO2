@@ -222,7 +222,7 @@ class View(QMainWindow):
     def closeEvent(self, event: QCloseEvent) -> None:
         """Demande confirmation avant la fermeture si l'image importer a ete modifier"""
         apercu = self._apercu
-        if apercu is not None and ( apercu.liste_filtre_appliquer or apercu.filtre_apercu is not None):
+        if apercu is not None and (apercu.liste_filtre_appliquer or apercu.filtre_apercu is not None):
             reply = QMessageBox.question(
                 self,
                 "Quitter",
@@ -252,16 +252,16 @@ class View(QMainWindow):
             else:
                 self._apercu.abandonner_apercu()
 
-
-        #Ouvre une fenetre centree sur la fentre principale
-        self._fenetre_dessin = DessinView(self._apercu.image_en_apercu,self)
+        # Ouvre une fenetre centree sur la fentre principale
+        self._fenetre_dessin = DessinView(self._apercu.image_en_apercu, self)
         self._fenetre_dessin.exec()
 
-        if self._fenetre_dessin.image_modifier is None:
+        image_modifier = self._fenetre_dessin.image_modifier
+        if image_modifier is None:
             return
 
         try:
-            self._apercu.previsualiser_dessin(self._fenetre_dessin.image_modifier)
+            self._apercu.previsualiser_dessin(image_modifier)
         except ImageException as e:
             QMessageBox.warning(self, "Erreur", str(e))
         self._gerer_affichage_image()

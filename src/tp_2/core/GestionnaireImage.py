@@ -36,7 +36,7 @@ class GestionnaireImage:
         try:
             with Image.open(chemin) as img:
                 format_img = img.format
-                image = img.copy()
+                image = (img.copy()).convert("RGBA")
 
         except FileNotFoundError:
             raise ImageException(chemin, "Le fichier n'existe pas")
