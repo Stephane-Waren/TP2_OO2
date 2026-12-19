@@ -6,6 +6,6 @@ class ImageException(Exception):
     Attributes:
         chemin_fichier: l'image du fichier
     """
-    def __init__(self,chemin_fichier : Path | None, message : Path|str) -> None:
+    def __init__(self,chemin_fichier : Path | None, message : str) -> None:
         self.chemin_fichier = chemin_fichier
         super().__init__(message)

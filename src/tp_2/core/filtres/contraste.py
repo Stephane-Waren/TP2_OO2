@@ -32,7 +32,7 @@ class Contraste(Filtre):
             LimiteException pour les valeurs hors limite definit
         """
         if not (self.MIN <= valeur <= self.MAX):
-            raise LimiteException(self._contraste, f"Le contraste doit  etre compris entre {self.MIN} et {self.MAX}")
+            raise LimiteException(valeur, f"Le contraste doit  etre compris entre {self.MIN} et {self.MAX}")
         self._contraste = valeur
 
     def appliquer(self, image: Image.Image) -> Image.Image:

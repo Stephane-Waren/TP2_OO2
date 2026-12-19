@@ -93,8 +93,8 @@ class Apercu:
         self._filtre_apercu = None
         self._liste_filtre_appliquer = []
 
-    def previsualiser_dessin(self, nouvelle_image: Image.Image) -> None:
+    def previsualiser_dessin(self, image: Image.Image) -> None:
         """Remplace l'image en apercu par l'image modifier en ajoutant le filtre dessiner a la liste de filtres appliquer"""
         if self._filtre_apercu is not None:
             raise ImageException(None, "Vous avez un filtre en apercu , veuillez l'appliquer ou l'annuler")
-        self.previsualiser(Dessiner(nouvelle_image))
+        self.previsualiser(Dessiner(image))
